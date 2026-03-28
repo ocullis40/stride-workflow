@@ -1,0 +1,29 @@
+# Stride Project Configuration
+
+## before_doing
+
+```bash
+git pull origin main
+# Add your project's install/setup commands here:
+# npm install
+# pip install -r requirements.txt
+# bundle install
+# etc.
+```
+
+## after_doing
+
+```bash
+# Add your project's test/lint commands here:
+# npm test
+# npm run lint
+# pytest
+# cargo test
+# etc.
+```
+
+## before_review
+
+```bash
+gh pr create --title "$TASK_TITLE" --body "Stride task: $TASK_IDENTIFIER"
+```

@@ -1,0 +1,4 @@
+# Stride API Authentication
+
+API_URL=https://www.stridelikeaboss.com/api
+API_TOKEN=your_stride_api_token_here

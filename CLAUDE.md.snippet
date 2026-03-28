@@ -1,0 +1,29 @@
+# Stride Integration (add this to your project's CLAUDE.md)
+
+## Stride Integration
+This project uses [Stride](https://www.stridelikeaboss.com) for task orchestration with Claude subagents.
+
+### Stride Skills (in `stride/` directory)
+Reference these skills when working with Stride tasks:
+- `stride/stride-creating-tasks/SKILL.md` — How to create well-specified tasks
+- `stride/stride-creating-goals/SKILL.md` — How to create goals with nested tasks (batch endpoint root key MUST be "goals" not "tasks")
+- `stride/stride-enriching-tasks/SKILL.md` — How to enrich sparse task specs via codebase exploration
+- `stride/stride-claiming-tasks/SKILL.md` — How to claim tasks (requires before_doing hook execution)
+- `stride/stride-completing-tasks/SKILL.md` — How to complete tasks (requires after_doing AND before_review hooks)
+- `stride/stride-subagent-workflow/SKILL.md` — Decision matrix for dispatching explorer/planner/reviewer subagents
+
+### Stride Agents (in `stride/agents/` directory)
+- `stride/agents/task-explorer.md` — Explores codebase for task context
+- `stride/agents/task-decomposer.md` — Breaks down complex tasks
+- `stride/agents/task-reviewer.md` — Reviews completed work
+- `stride/agents/hook-diagnostician.md` — Diagnoses hook failures
+
+### Stride Config Files
+- `.stride.md` — Project hooks (before_doing, after_doing, before_review)
+- `.stride_auth.md` — API credentials (gitignored, never commit)
+
+### Stride Workflow Rules
+- **ALL code changes must go through Stride** — no exceptions, regardless of size. Create task → claim → implement → run hooks → complete → user reviews.
+- **When dispatching subagents**, fetch the task from the Stride API and include the exact `acceptance_criteria` in the subagent prompt — never paraphrase.
+- **User moves tasks to Ready** on the Stride website before agents can claim them.
+- **All tasks use `needs_review: true`** so the developer reviews every piece of work.
